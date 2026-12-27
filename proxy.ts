@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
   if (
     !user &&
-    ["/dashboard", "/onboarding", "/settings", "/tutor"].some((path) =>
+    ["/dashboard", "/learn", "/onboarding", "/practice", "/settings", "/tutor"].some((path) =>
       request.nextUrl.pathname.startsWith(path),
     )
   ) {
