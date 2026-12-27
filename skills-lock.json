@@ -1,0 +1,11 @@
+{
+  "skills": {
+    "local-background-removal": {
+      "computedHash": "6b83b47e077eb103a60265fa5aca241c63b4cf39c7154e16bbc8e4c93d8b0490",
+      "installMode": "copy",
+      "source": "../../../usr/tmp/local-background-removal-review",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}
