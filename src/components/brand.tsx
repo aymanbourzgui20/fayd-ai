@@ -4,8 +4,8 @@ import Link from "next/link";
 export function BrandIcon({
   alt = "",
   className,
-  preload = false,
-}: Pick<ImageProps, "alt" | "className" | "preload">) {
+  eager = false,
+}: Pick<ImageProps, "alt" | "className"> & { eager?: boolean }) {
   return (
     <Image
       src="/fayd-logo.png"
@@ -13,7 +13,8 @@ export function BrandIcon({
       height={1254}
       alt={alt}
       className={className}
-      preload={preload}
+      loading={eager ? "eager" : undefined}
+      fetchPriority={eager ? "high" : undefined}
     />
   );
 }
@@ -22,20 +23,21 @@ export function Brand() {
   return (
     <Link href="/" className="brand" aria-label="Fayd.ai, accueil">
       <span className="brand-mark">
-        <BrandIcon className="brand-logo" alt="" preload />
+        <BrandIcon className="brand-logo" alt="" eager />
       </span>
-      <span>
+      <span translate="no">
         fayd<span style={{ color: "var(--gold)" }}>.</span>ai
       </span>
     </Link>
   );
 }
-export function Lion({ small = false }: { small?: boolean }) {
+
+export function Lion({ small = false, eager = true }: { small?: boolean; eager?: boolean }) {
   return (
     <BrandIcon
       className={small ? "lion-small" : "lion"}
       alt="Le lion Fayd, mascotte du tuteur"
-      preload={small}
+      eager={eager}
     />
   );
 }

@@ -12,6 +12,24 @@ describe("tutorRequestSchema", () => {
     expect(result.success).toBe(true);
   });
 
+  it("accepts optional exercise context for guided tutoring", () => {
+    const result = tutorRequestSchema.safeParse({
+      clientMessageId: "d9428888-122b-11e1-b85c-61cd3cbb3210",
+      content: "Donne-moi un indice.",
+      subject: "Physique-Chimie",
+      chapter: "Dipôles RC, RL et RLC",
+      exerciseContext: {
+        exerciseId: "ex-pc-elec-1",
+        chapterTitle: "Dipôles RC, RL et RLC",
+        prompt: "Calculer la constante de temps.",
+        studentAttempt: "0.02",
+        mode: "check",
+      },
+    });
+
+    expect(result.success).toBe(true);
+  });
+
   it("rejects blank content and unknown subjects", () => {
     const result = tutorRequestSchema.safeParse({
       clientMessageId: "d9428888-122b-11e1-b85c-61cd3cbb3210",

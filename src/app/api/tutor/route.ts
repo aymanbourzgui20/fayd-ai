@@ -143,6 +143,7 @@ export async function POST(request: Request) {
         .map((item) => ({ role: item.role as "user" | "assistant", content: item.content })),
       profile,
       input.subject,
+      input.exerciseContext,
     );
     const assistantId = crypto.randomUUID();
     const { error: saveError } = await supabase.from("messages").insert({

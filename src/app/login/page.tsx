@@ -1,4 +1,10 @@
 import { AuthForm } from "@/components/auth-form";
+import { DirectionalTransition } from "@/components/view-transition-shell";
+
 export default function LoginPage() {
-  return <AuthForm mode="login" />;
+  return (
+    <DirectionalTransition>
+      <AuthForm mode="login" />
+    </DirectionalTransition>
+  );
 }

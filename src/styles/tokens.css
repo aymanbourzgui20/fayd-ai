@@ -1,0 +1,132 @@
+/* Fayd Design System: 3-Layer Tokens (Primitive -> Semantic -> Component) */
+
+:root {
+  /* === LAYER 1: PRIMITIVES === */
+  /* Botanical study paper & ink ramp */
+  --palette-paper-50: #fffdf8;
+  --palette-paper-100: #f7f4ec;
+  --palette-paper-200: #eeeadd;
+  --palette-paper-300: #e2dfd3;
+
+  --palette-forest-950: #0b211c;
+  --palette-forest-900: #102b25;
+  --palette-forest-800: #173d31;
+  --palette-forest-700: #1d493b;
+  --palette-forest-600: #285c4a;
+  --palette-forest-100: #e7efe9;
+  --palette-forest-50: #f2f6f2;
+
+  --palette-gold-500: #d5ac61;
+  --palette-gold-600: #b28738;
+  --palette-gold-100: #f8efd9;
+
+  --palette-ink-900: #1b221e;
+  --palette-ink-700: #424d46;
+  --palette-ink-600: #5a655e; /* >= 4.5:1 on paper-50 and paper-100 */
+
+  --palette-green-700: #196841;
+  --palette-green-100: #e7f4ec;
+  --palette-red-700: #a13122;
+  --palette-red-100: #fdeeed;
+  --palette-amber-700: #7c5618;
+
+  /* 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Typography Scale */
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), Manrope, var(--font-dm-sans), system-ui, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), "IBM Plex Sans Arabic", "Noto Sans Arabic", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+
+  /* Radius Scale (nested math friendly) */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(16, 43, 37, 0.05);
+  --shadow-sm: 0 4px 12px rgba(16, 43, 37, 0.07);
+  --shadow-md: 0 12px 32px rgba(16, 43, 37, 0.1);
+  --shadow-sheet: 0 -8px 32px rgba(16, 43, 37, 0.14);
+
+  /* Motion Tokens (Emil Kowalski / View Transitions) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 140ms;
+  --duration-ui: 190ms;
+  --duration-enter: 220ms;
+  --duration-exit: 150ms;
+  --duration-move: 320ms;
+  --duration-drawer: 420ms;
+
+  /* === LAYER 2: SEMANTIC === */
+  --color-bg-page: var(--palette-paper-100);
+  --color-bg-surface: var(--palette-paper-50);
+  --color-bg-subtle: var(--palette-paper-200);
+  --color-bg-mint: var(--palette-forest-100);
+  --color-bg-mint-soft: var(--palette-forest-50);
+  --color-bg-sidebar: var(--palette-forest-900);
+
+  --color-text-primary: var(--palette-ink-900);
+  --color-text-secondary: var(--palette-ink-700);
+  --color-text-muted: var(--palette-ink-600);
+
+  --color-primary: var(--palette-forest-900);
+  --color-primary-hover: var(--palette-forest-800);
+  --color-accent: var(--palette-gold-500);
+  --color-accent-ink: var(--palette-amber-700);
+  --color-accent-soft: var(--palette-gold-100);
+
+  --color-border: rgba(27, 34, 30, 0.1);
+  --color-border-strong: rgba(27, 34, 30, 0.18);
+  --color-focus: var(--palette-gold-500);
+
+  --color-success: var(--palette-green-700);
+  --color-success-bg: var(--palette-green-100);
+  --color-error: var(--palette-red-700);
+  --color-error-bg: var(--palette-red-100);
+
+  /* Legacy aliases kept for backwards compatibility */
+  --forest: var(--palette-forest-900);
+  --emerald: var(--palette-forest-700);
+  --gold: var(--palette-gold-500);
+  --ivory: var(--palette-paper-100);
+  --paper: var(--palette-paper-50);
+  --ink: var(--palette-ink-900);
+  --muted: var(--palette-ink-600);
+  --line: var(--palette-paper-300);
+  --mint: var(--palette-forest-100);
+
+  /* === LAYER 3: COMPONENT === */
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+  --btn-radius: var(--radius-md);
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-5);
+  --input-radius: var(--radius-md);
+  --z-sticky: 20;
+  --z-drawer: 40;
+  --z-sheet: 60;
+}

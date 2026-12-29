@@ -1,7 +1,9 @@
 "use client";
+
 import { useState } from "react";
-import type { Profile } from "@/lib/types";
 import { createClient } from "@/lib/supabase/client";
+import type { Profile } from "@/lib/types";
+
 export function SettingsForm({ profile }: { profile: Profile }) {
   const [name, setName] = useState(profile.display_name);
   const [track, setTrack] = useState(profile.track);
@@ -9,6 +11,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
   const [goal, setGoal] = useState(profile.learning_goal || "");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const client = createClient();
@@ -26,8 +29,14 @@ export function SettingsForm({ profile }: { profile: Profile }) {
     setStatus(error ? "Impossible d’enregistrer. Réessaie." : "Préférences enregistrées.");
     setBusy(false);
   }
+
   return (
-    <form className="settings-card" dir={language === "ar" ? "rtl" : "ltr"} onSubmit={save}>
+    <form
+      className="settings-card"
+      dir={language === "ar" ? "rtl" : "ltr"}
+      lang={language === "ar" ? "ar" : "fr"}
+      onSubmit={save}
+    >
       <h2>Profil d’apprentissage</h2>
       <p>Ces informations restent privées et tu peux les modifier quand tu veux.</p>
       <div className="field">
@@ -73,13 +82,14 @@ export function SettingsForm({ profile }: { profile: Profile }) {
           maxLength={300}
         />
       </div>
-      {status && (
-        <div className="toast" role="status">
-          {status}
-        </div>
-      )}
-      <button className="btn btn-primary" disabled={busy}>
-        {busy ? "Enregistrement…" : "Enregistrer les préférences"}
+      <div className="settings-status-slot" aria-live="polite" role="status">
+        {status && <div className="toast">{status}</div>}
+      </div>
+      <button type="submit" className="btn btn-primary" disabled={busy}>
+        <span className="btn-label-stack">
+          <span data-hidden={busy ? "true" : undefined}>Enregistrer les préférences</span>
+          <span data-hidden={busy ? undefined : "true"}>Enregistrement…</span>
+        </span>
       </button>
     </form>
   );

@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppFrame } from "@/components/app-frame";
@@ -13,6 +14,7 @@ export default function OnboardingPage() {
   const [subject, setSubject] = useState("Physique-Chimie");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
   useEffect(() => {
     const supabase = createClient();
     if (!supabase) {
@@ -23,6 +25,7 @@ export default function OnboardingPage() {
       if (!data.user) router.replace("/login");
     });
   }, [router]);
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -57,26 +60,23 @@ export default function OnboardingPage() {
       setBusy(false);
       return;
     }
-    router.push(`/tutor?subject=${encodeURIComponent(subject)}`);
+    router.push(`/learn?subject=${encodeURIComponent(subject)}`, {
+      transitionTypes: ["nav-forward"],
+    });
     router.refresh();
   }
+
   return (
     <AppFrame name={name || "Bienvenue"} title="Ton profil d’apprentissage" active="settings">
-      <div className="page-content" dir={language === "ar" ? "rtl" : "ltr"}>
-        <div style={{ maxWidth: 640 }}>
-          <h1
-            style={{
-              fontSize: 31,
-              letterSpacing: "-.05em",
-              color: "var(--forest)",
-              margin: "0 0 7px",
-            }}
-          >
-            On fait connaissance ?
-          </h1>
-          <p style={{ color: "#727a72", margin: "0 0 25px", lineHeight: 1.6 }}>
-            Quelques choix pour que Fayd adapte ses explications à toi. Tu pourras les modifier plus
-            tard.
+      <div
+        className="page-content"
+        dir={language === "ar" ? "rtl" : "ltr"}
+        lang={language === "ar" ? "ar" : "fr"}
+      >
+        <div className="onboarding-wrap">
+          <h1 className="onboarding-title">On fait connaissance ?</h1>
+          <p className="onboarding-subtitle">
+            Quelques choix pour que Fayd adapte les fiches, les exercices et ses explications à toi.
           </p>
           <form className="settings-card" onSubmit={save}>
             <div className="field">
@@ -107,8 +107,7 @@ export default function OnboardingPage() {
             </div>
             <div className="field">
               <label htmlFor="goal">
-                Ton objectif principal{" "}
-                <span style={{ color: "#868d84", fontWeight: 400 }}>(facultatif)</span>
+                Ton objectif principal <span className="field-optional">(facultatif)</span>
               </label>
               <input
                 id="goal"
@@ -125,9 +124,16 @@ export default function OnboardingPage() {
                 <option>Mathématiques</option>
               </select>
             </div>
-            {error && <div className="form-error">{error}</div>}
-            <button className="btn btn-primary">
-              {busy ? "Enregistrement…" : "Enregistrer et commencer"}
+            {error && (
+              <div className="form-error" role="alert">
+                {error}
+              </div>
+            )}
+            <button type="submit" className="btn btn-primary" disabled={busy}>
+              <span className="btn-label-stack">
+                <span data-hidden={busy ? "true" : undefined}>Enregistrer et commencer</span>
+                <span data-hidden={busy ? undefined : "true"}>Enregistrement…</span>
+              </span>
             </button>
           </form>
         </div>

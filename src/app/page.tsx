@@ -1,105 +1,116 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Brain, CircleCheck, FlaskConical } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, CircleCheck, Layers } from "lucide-react";
 import { Brand, BrandIcon, Lion } from "@/components/brand";
+import { DirectionalTransition } from "@/components/view-transition-shell";
 
 export default function HomePage() {
   return (
-    <div className="shell">
-      <nav className="landing-nav">
-        <Brand />
-        <div className="nav-links">
-          <Link href="/login">Se connecter</Link>
-          <Link className="btn btn-primary" href="/signup">
-            Commencer <ArrowRight size={15} />
-          </Link>
-        </div>
-      </nav>
-      <main className="landing-main">
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="hero-eyebrow">
-              <span className="eyebrow-pulse" /> TON ESPACE POUR PROGRESSER
-            </div>
-            <h1>Comprendre, ça change tout.</h1>
-            <p>
-              Un tuteur qui prend le temps d’expliquer, te fait réfléchir et s’adapte à ta façon
-              d’apprendre.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn btn-primary" href="/signup">
-                Commencer à apprendre <ArrowRight size={16} />
-              </Link>
-              <Link className="btn btn-quiet" href="/login">
-                J’ai déjà un compte
-              </Link>
-            </div>
-            <div className="hero-note">
-              <CircleCheck size={16} />
-              Pour les élèves de 2BAC PC et SM
-            </div>
-            <Link className="hero-demo-link" href="/demo">
-              Explorer le compte démo <ArrowRight size={14} />
+    <DirectionalTransition>
+      <div className="shell">
+        <nav className="landing-nav">
+          <Brand />
+          <div className="nav-links">
+            <Link href="/login" transitionTypes={["nav-forward"]}>
+              Se connecter
+            </Link>
+            <Link className="btn btn-primary" href="/signup" transitionTypes={["nav-forward"]}>
+              Commencer <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
-          <div className="hero-art">
-            <div className="art-orbit" />
-            <div className="art-sun" />
-            <Lion />
-            <div className="preview">
-              <div className="preview-label">
-                <span
-                  className="brand-mark"
-                  style={{ width: 20, height: 20, borderRadius: 7, fontSize: 12 }}
-                >
-                  <BrandIcon className="brand-logo" alt="" />
-                </span>{" "}
-                Fayd · Physique-Chimie
+        </nav>
+
+        <main className="landing-main">
+          <section className="hero">
+            <div className="hero-copy">
+              <div className="hero-eyebrow">
+                Programme 2BAC · Sciences Physiques et Mathématiques
               </div>
-              <div className="preview-bubble">
-                On va y aller doucement. Qu’est-ce qui te semble le plus difficile dans cette notion
-                ?
+              <h1>Comprendre, ça change tout.</h1>
+              <p>
+                Apprends chaque chapitre avec des fiches claires, retiens les formules par rappel
+                actif et entraîne-toi sur des exercices guidés avec Fayd.
+              </p>
+              <div className="hero-actions">
+                <Link className="btn btn-primary" href="/signup" transitionTypes={["nav-forward"]}>
+                  Commencer à apprendre <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link className="btn btn-quiet" href="/login" transitionTypes={["nav-forward"]}>
+                  J’ai déjà un compte
+                </Link>
               </div>
-              <div className="preview-question">On réfléchit ensemble →</div>
+              <div className="hero-note">
+                <CircleCheck size={16} aria-hidden="true" />
+                Mathématiques et Physique-Chimie en français, arabe ou darija
+              </div>
+              <Link className="hero-demo-link" href="/demo" transitionTypes={["nav-forward"]}>
+                Explorer le compte démo <ArrowRight size={14} aria-hidden="true" />
+              </Link>
             </div>
-          </div>
-        </section>
-        <div className="section-rule" />
-        <section className="feature-row" aria-label="Comment Fayd t’aide">
-          <article className="feature">
-            <div className="feature-icon">
-              <Brain size={19} />
+
+            <div className="hero-art">
+              <div className="art-orbit" aria-hidden="true" />
+              <div className="art-sun" aria-hidden="true" />
+              <Lion />
+              <div className="preview">
+                <div className="preview-label">
+                  <span className="brand-mark preview-brand-mark">
+                    <BrandIcon className="brand-logo" alt="" eager />
+                  </span>
+                  <span>Fayd · Physique-Chimie</span>
+                </div>
+                <div className="preview-bubble">
+                  On va y aller doucement. Quelle grandeur cherches-tu à exprimer en premier dans ce
+                  circuit RC ?
+                </div>
+                <div className="preview-question">Indice 1 sur 2 · Vérifier ma démarche</div>
+              </div>
             </div>
-            <h3>Une explication à la fois</h3>
-            <p>Les notions complexes deviennent plus claires quand on avance pas à pas.</p>
-          </article>
-          <article className="feature">
-            <div className="feature-icon">
-              <BookOpen size={19} />
-            </div>
-            <h3>Tu participes</h3>
-            <p>
-              Fayd pose une question, écoute ta réponse et adapte la suite à ce que tu as compris.
-            </p>
-          </article>
-          <article className="feature">
-            <div className="feature-icon">
-              <FlaskConical size={19} />
-            </div>
-            <h3>Conçu pour le bac</h3>
-            <p>
-              Mathématiques et physique-chimie pour les filières Sciences Physiques et Sciences
-              Mathématiques.
-            </p>
-          </article>
-        </section>
-      </main>
-      <footer className="footer">
-        <span>© 2026 Fayd.ai</span>
-        <span>
-          Les données de compte et les conversations servent à personnaliser ton apprentissage.
-        </span>
-        <Link href="/privacy">Confidentialité</Link>
-      </footer>
-    </div>
+          </section>
+
+          <div className="section-rule" />
+
+          <section className="feature-row" aria-label="Comment Fayd t’aide">
+            <article className="feature">
+              <div className="feature-icon" aria-hidden="true">
+                <BookOpen size={18} />
+              </div>
+              <h3>Apprendre pas à pas</h3>
+              <p>
+                Des fiches structurées avec les formules exactes et les pièges fréquents du bac.
+              </p>
+            </article>
+            <article className="feature">
+              <div className="feature-icon" aria-hidden="true">
+                <Layers size={18} />
+              </div>
+              <h3>Mémoriser durablement</h3>
+              <p>
+                Des cartes de rappel actif pour retenir théorèmes, unités et définitions sans
+                bachotage.
+              </p>
+            </article>
+            <article className="feature">
+              <div className="feature-icon" aria-hidden="true">
+                <Brain size={18} />
+              </div>
+              <h3>Pratiquer avec un tuteur</h3>
+              <p>
+                Des exercices corrigés avec indices progressifs et l’aide de Fayd sur ta tentative.
+              </p>
+            </article>
+          </section>
+        </main>
+
+        <footer className="footer">
+          <span>© 2026 Fayd.ai</span>
+          <span>
+            Les données de compte et les conversations servent à personnaliser ton apprentissage.
+          </span>
+          <Link href="/privacy" transitionTypes={["nav-forward"]}>
+            Confidentialité
+          </Link>
+        </footer>
+      </div>
+    </DirectionalTransition>
   );
 }
